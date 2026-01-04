@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Pagliacciometro Semplice</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {margin:0; background:#111; font-family:Arial,sans-serif; display:flex; justify-content:center; align-items:center; height:100vh; color:white;}
+.app {width:360px; text-align:center;}
+#compass {width:300px; height:150px; margin:20px auto; position:relative; border-top:2px solid #555; border-radius:150px 150px 0 0; overflow:hidden; background:#222;}
+#needle {position:absolute; width:150px; height:4px; background:red; top:50%; left:0; transform-origin:left center; box-shadow:0 0 5px red;}
+#clown {font-size:60px; margin:20px;}
+#meter {width:300px; height:20px; margin:10px auto; border-radius:10px; background:#333; display:flex; overflow:hidden;}
+.spicchio {flex:1; border-right:1px solid #111; transition:opacity .3s;}
+.spicchio:last-child {border-right:none;}
+button {margin-top:16px; padding:12px 0; width:100%; border:none; border-radius:20px; background:#ff2d2d; color:white; font-size:16px; cursor:pointer;}
+</style>
+</head>
+<body>
+<div class="app">
+  <div id="compass">
+    <div id="needle"></div>
+  </div>
+  <div id="clown">🤡</div>
+  <div id="meter">
+    <div class="spicchio" style="background:green"></div>
+    <div class="spicchio" style="background:limegreen"></div>
+    <div class="spicchio" style="background:yellow"></div>
+    <div class="spicchio" style="background:orange"></div>
+    <div class="spicchio" style="background:red"></div>
+  </div>
+  <button onclick="startScan()">SCANSIONE AREA</button>
+</div>
+
+<script>
+const needle = document.getElementById("needle");
+const spicchi = document.querySelectorAll(".spicchio");
+let currentAngle = 90; // Inizia al centro del semicircolo
+
+// Funzione per spostare l'asta in modo fluido su un angolo casuale
+function startScan(){
+  let targetAngle = Math.floor(Math.random()*181); // 0-180°
+  let steps = 40;
+  let stepCount = 0;
+  let stepSize = (targetAngle - currentAngle)/steps;
+
+  const interval = setInterval(()=>{
+    currentAngle += stepSize;
+    needle.style.transform = `rotate(${currentAngle}deg)`;
+
+    // Aggiorna barra a spicchi in base all'angolo
+    let spicchioIndex = Math.min(4, Math.floor(currentAngle/36));
+    spicchi.forEach((s,i)=> s.style.opacity = (i<=spicchioIndex?1:0.3));
+
+    stepCount++;
+    if(stepCount>=steps) clearInterval(interval);
+  }, 20);
+}
+</script>
+</body>
+</html>
